@@ -1,0 +1,620 @@
+﻿
+<!DOCTYPE html>
+{include file="jstext" /}
+<html style="font-size: 132.813px;">
+    <head>
+        <meta charset="utf-8">
+        <title>Vexus</title>
+        <meta name="keywords" content="">
+        <meta name="description" content="">
+        <meta name="full-screen" content="yes">
+        <meta name="browsermode" content="application">
+        <meta name="x5-page-mode" content="app">
+        <meta name="x5-fullscreen" content="true">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+        <link rel="shortcut icon" type="image/ico" href="img/favicon.ico">
+        <link href="/index/css/index_for.css" rel="stylesheet" type="text/css">
+        <link href="/index/css/swiper-bundle.min.css" rel="stylesheet" type="text/css">
+        <link href="/static/index/layui/css/layui.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="/index/iconfont/font_chjo3x9f85f/iconfont.css" >
+        <link rel="stylesheet" href="//at.alicdn.com/t/font_2805586_as3rpjoc9x9.css" >
+        <script type="text/javascript" src="/index/js/jquery-2.1.4.min.js"></script>
+        <script type="text/javascript" src="/index/js/touchSlider.js"></script>
+        <script type="text/javascript" src="/index/js/index.js"></script>
+        <script src="/static/public/js/function.js"></script>
+		<script src="/static/public/js/base64.js"></script>
+        <script type="text/javascript">
+          var Base64 = new Base64();
+          var ind_cbkzzkfz='{$Think.lang.ind_cbkzzkfz}';
+        </script>
+        
+        <style>
+            .head{
+                position: fixed;
+                top: 0;
+            }
+            .banner{
+                /*margin-top: 0.31rem;*/
+            }
+			.rise {
+	            color: #1fc65b !important;
+            }
+            .fall {
+                 color: #fa2e42 !important;
+            }
+            .rise-value {
+                color: white!important;
+               background-color: rgb(246, 41, 59)!important;
+            }
+            .fall-value {
+                color: white;
+                 
+                 background-color: rgb(28, 190, 82)!important;
+            }
+            #performer li:last-child
+            {
+                border-bottom: 0px solid #f1f1f1;
+            }
+            #turnover li:last-child
+            {
+                border-bottom: 0px solid #f1f1f1;
+            }
+            :root {
+                --swiper-theme-color: #c63c26;
+            }
+            .highlists .nav-active a {
+                color: #c63c26 !important;
+            }
+            .highlists .nav-active::after {
+                background: #c63c26;
+            }
+            .touchSlider .number li.current{
+                background-color: #c63c26;
+            }
+            .highlists .nav-active a {
+                color: #eb373a !important;
+            }
+            .highlists .nav-active::after {
+                background: #eb373a;
+            }
+    </style>
+    <style>
+        .head2>div{width: 33.333%; height: 100%; line-height: 40px; color: #c63c26; float: left; background-color: #ffffff; }
+        .head-div1{ padding-left: 2%; }
+        .head-div1>a{ width: 50%; height: 100%; display: block; color: #eb373a; padding-left: 2%; }
+        .head-div1>a>i{font-size: 20px!important;}
+        .head-div2{text-align: center; font-size: 16px; font-weight: 700;}
+        .head-div3{text-align: right;}
+        .m-gmdiv1{width: 45px; height: 45px; text-align: center; border-radius: 100px; line-height: 45px; margin: 0 auto; background: -webkit-linear-gradient(left,#ffcd71,#fbaa10);}
+        .m-gmdiv2{background: -webkit-linear-gradient(left,#feefd2,#ff7072);}
+        .m-gmdiv3{background: -webkit-linear-gradient(left,#edbfc9,#9296f7);}
+        .m-gmdiv4{background: -webkit-linear-gradient(left,#a3d8e6,#36aad9);}
+        .m-gmdiv1 span{font-size: 20px; margin-top: 7.5px;color: #fcfcfe;}
+        .m-div10{width: 100%; margin: 2% auto;}
+        .m-div10>ul{width: 100%;}
+        .m-div10>ul>li{width: 20%; float: left;}
+        .m-gmp1{text-align: center; color: #7d818a;}
+        .m-ul2>li{}
+    </style>
+<script defer src="/static/index/js/vexus-live.js?v=20261124b"></script>
+</head>
+
+    <body style="overflow-x:hidden;">
+    <div class="sygq0" style="color:#FFF;width:15%;height:auto;padding-top:10px; position: fixed; right: 0%; top: 0%; z-index: 9999;">
+
+        <span class="btnClick sygq1" lang="cn" style="color:#FFF;display:block;float:right;height:30px ;width:60%;position: relative;" ><img  alt="" src="/index/images/language/{$langage}.png" style="width:16px;vertical-align:middle;position: absolute;" ></span>
+
+        <span class="btnClick sygq2" lang="cn" style="color:#FFF;display:block;float:right;height:30px ;width:60%;position: relative;" ><img  alt="" src="/index/images/language/zh-cn.png" style="width:16px;vertical-align:middle;position: absolute;" ></span>
+
+        <span class="btnClick sygq2" lang="en" style="color:#FFF;display:block;float:right;width:60%;height:40px;position: relative;" ><img  alt="" src="/index/images/language/en-us.png" style="width:16px;vertical-align:middle;position: absolute;" ></span>
+
+        <span class="btnClick sygq2" lang="jpn" style="color:#FFF;display:block;float:right;width:60%;height:40px;position: relative;" ><img  alt="" src="/index/images/language/ja-jp.png" style="width:16px;vertical-align:middle;position: absolute;" ></span>
+
+        <span class="btnClick sygq2" lang="kro" style="color:#FFF;display:block;float:right;width:60%;height:40px;position: relative;" ><img  alt="" src="/index/images/language/ko-kr.png" style="width:16px;vertical-align:middle;position: absolute;" ></span>
+
+    </div>
+
+        <div class="head head2" style="background-color: #ffffff;">
+            <div class="head-div1">
+                
+                {if $is_ly eq 1}
+                <a href="/index/user/zym_kflt"><i class="iconfont icon-lxkf"></i></a>
+                {else}
+                <a href="{$app_download}"><i class="iconfont icon-lxkf"></i></a>
+                {/if}
+                
+                </div>
+            <div class="head-div2" style="color: #666666">Vexus</div>
+<!--            <div class="head-div3"> </div>-->
+        </div>
+
+
+        <!--用于撑起头部-->
+        <div style="width: 100%;height: 39px"></div>
+
+        <!--banner-->
+        <div>
+            <div style="width: 100%;height: 1px"></div>
+            <div class="banner">
+                <div class="main_visual">
+                    <div class="main_image">
+                        <ul>
+                            <li><span class="img_3"></span></li>
+                            <li><span class="img_2"></span></li>
+                            <a href="">
+                                <li><span class="img_1"></span></li>
+                            </a>
+                        </ul>
+                        <a href="javascript:;" id="btn_prev"></a>
+                        <a href="javascript:;" id="btn_next"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="touchSlider1" class="touchSlider" style="height: 201.5px;">
+                <div class="content">
+                    <ul>
+
+
+
+                        <!-- {volist name="autlist" id="vo"} -->
+                        <a href="">
+                            <li><img src="{$vo.picture}"></li>
+                        </a>
+<!--                        <a href="">-->
+<!--                            <li><img src="https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fhbimg.b0.upaiyun.com%2F4618a9b17d7243ce970613e39b3f49aecab393fa785b3-NX7663_fw658&refer=http%3A%2F%2Fhbimg.b0.upaiyun.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1633861171&t=62cb73f28757982ef5df70675c349fea"></li>-->
+<!--                        </a>-->
+<!--                        <a href="">-->
+<!--                            <li><img src="https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fimg.mianfeiwendang.com%2Fpic%2Ff26b6801dfc7609b35310ab3e32af110ecff092d%2F1-810-jpg_6-1440-0-0-1440.jpg&refer=http%3A%2F%2Fimg.mianfeiwendang.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1633861190&t=efbbc429fab025ea24cf2ca6691ba024"></li>-->
+<!--                        </a>-->
+<!--                        <a href="">-->
+<!--                            <li><img src="https://img0.baidu.com/it/u=1398092866,3406895994&fm=26&fmt=auto&gp=0.jpg"></li>-->
+<!--                        </a>-->
+
+                        <!-- {/volist} -->
+                    </ul>
+                </div>
+                <ul class="number">
+                    <!-- {volist name="autlist" id="vo"} -->
+                    <li {if $vo.key eq 1} class="current" {/if}>{$vo.key}</li>
+                    <!-- {/volist} -->
+                </ul>
+            </div>
+            <!--用于撑起外边距div，请勿删除-->
+            <div style="width: 100%;height: 1px;"></div>
+        </div>
+
+        <!--底部模块 S-->
+        <div class="center_nav">
+        <!--公告-->
+        <div class="news-two">
+            <div class="new-two-box">
+                <div class="new-two-left">
+<!--                    <img src="/index/images/newico_xiaoxi.png"/>-->
+                    <span class="iconfont" style="font-size: 20px; color: #de2a51;">&#xe58e;</span>
+                </div>
+                <div class="new-two-right">
+                    <div class="new-two-list">
+                        <marquee direction="left" scrolldelay="20" scrollamount="2" loop="loop" behavior="scroll" hspace="10" height="20" class="marquee">
+                            <div class="new-two-list-box"">{$gonggao}</div>
+                        </marquee>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!--GU信息-->
+        <div class="trade swiper-container">
+            <ul class="swiper-wrapper trade_list" style="height: auto!important;">
+                {volist name="prodata" id="list"}
+                <li class="swiper-slide" id="kj{$list.pid}">
+                    <a href="{:url('goods/goods_heyue',array('pid'=>$list['pid'],'token'=>$token))}">
+                        <small class="usdt prtitle">{$list.Name}</small>
+                        <h4  >
+                        <span class="Price">{$list.Price}</span>
+                        <span  class="DiffRate" >{$list.DiffRate}%</span>
+                        <span  class="rmb" style=" font-size:12px">${$list.rmb}</span>
+                        </h4>
+                    </a>
+                </li>
+                {/volist}
+            </ul>
+            <!-- Add Pagination -->
+            <div class="swiper-pagination"></div>
+        </div>
+
+
+        <!--快捷菜单-->
+        <div class="features-box">
+            <div class="m-div10">
+                <ul class="">
+                    <li class="swiper-slide">
+                        <a href="javascript:void(0);" onclick="quickdepositlog()">
+                            <div class="m-gmdiv1"><span class="iconfont" >&#xe663;</span></div>
+                            <p class="m-gmp1">{$Think.lang.ind_gm}</p>
+                        </a>
+                    </li>
+                    <li class="swiper-slide">
+                        <a href="{:url('/index/user/ercode')}" >
+                            <div class="m-gmdiv1 m-gmdiv2"><span class="iconfont">&#xe6cf;</span></div>
+                            <p class="m-gmp1">{$Think.lang.ud_tgewm}</p>
+                        </a>
+                    </li>
+                    <li class="swiper-slide">
+                        <a href="{:Url('/index/trades/index_heyue/token/'.$token)}" >
+                            <div class="m-gmdiv1 m-gmdiv3"><span class="iconfont">&#xe6be;</span></div>
+                            <p class="m-gmp1">{$Think.lang.ind_hyjy}</p>
+                        </a>
+                    </li>
+                    <li class="swiper-slide">
+                        <a href="/index/about/about"  >
+                            <div class="m-gmdiv1 m-gmdiv4"><span class="iconfont">&#xe61d;</span></div>
+                            <p class="m-gmp1">{$Think.lang.ind_gywm}</p>
+                        </a>
+                    </li>
+                    <li class="swiper-slide">
+                        <a href="/whitepaper/" target="_blank">
+                            <div class="m-gmdiv1" style="background: linear-gradient(135deg,#a855f7,#6d28d9);"><span class="iconfont">&#xe61d;</span></div>
+                            <p class="m-gmp1">白皮書</p>
+                        </a>
+                    </li>
+                </ul>
+                <!-- Add Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+            <!--<div class="features-left" onclick="quickdepositlog()">
+                <div class="features-left-txt">
+                    <span>快捷充币</span>
+                    <em>支持USDT</em>
+                </div>
+                <div class="features-left-right">
+                    <img src="/index/images/newico_recharge.png">
+                </div>
+            </div>
+            <div class="features-right">
+                <a href="{:url('trades/index_heyue')}">
+                    <div class="features-right-top">
+                        <img src="/index/images/newico_contract.png">
+                        <span>合约交易</span>
+                    </div>
+                </a>
+                <a href="{:url('about/about')}">
+                    <div class="features-right-top" style="margin-bottom:0">
+                        <img src="/index/images/newico_help.png">
+                        <span>帮助中心</span>
+                    </div>
+                </a>
+            </div>-->
+        </div>
+        <script>
+            function quickdepositlog(){
+                location.href = "{:url('user/channel')}";
+            }
+        </script>
+
+
+        <div style="width: 100%;height: 10px;background: #f6f6f6;"></div>
+        <!-- 广告 -->
+        <!--<div class="ad">
+            <a href=""><img class="ad_img" src="{$fixinfo.picture}"></a>
+        </div>-->
+
+
+        <!--排行榜-->
+        <div class="highlists mt10">
+            <ul class="nav nav-tabs">
+                <li class="nav-active" data-type="0"><a style="font-weight: bold;">{$Think.lang.ind_zfb}</a></li>
+                <li data-type="1" class=""><a style="font-weight: bold;">{$Think.lang.ind_rem}</a></li>
+            </ul>
+            <div class="tab-content">
+                <div role="tabpanel" class="tab-pane fade in active">
+                    <ul class="flex ft12 between performer-classify performer-classifyone m-ul2" style="display: flex;">
+                        <li>{$Think.lang.ind_mc}</li>
+                        <li class="tc">{$Think.lang.ind_zxj}</li>
+                        <li class="tr">{$Think.lang.ind_zdf}</li>
+                    </ul>
+                    <ul class="flex ft12 between performer-classify performer-classifytwo m-ul2" style="display: none;">
+                        <li>{$Think.lang.ind_mc}</li>
+                        <li class="tc">{$Think.lang.ind_zxj}</li>
+                        <li class="tr">24H{$Think.lang.ind_cje}(CNY)</li>
+                    </ul>
+                    <ul id="performer" style="display: block;">
+
+                        {volist name="pro_zd" id="list"}
+
+                        <li  id="zd{$list.pid}"><a href="{:url('goods/goods',array('pid'=>$list['pid'],'token'=>$token))}">
+                            <b class="prtitle">{$list.Name}</b>
+                            <b class="tc "   ><span class="Price"  >{$list.Price}</span><br><span class="rmb"  style="font-size: 10px;">${$list.rmb}</span></b>
+                            <button class="btn btn-default DiffRate" style="background:#00c087"  >{$list.DiffRate}%</button>
+                        </a>
+                        </li>
+                        {/volist}
+
+                    </ul>
+                    <ul id="turnover" style="display: none;">
+
+                        {volist name="pro_cj" id="list"}
+                        <li  id="cj{$list.pid}"><a href="{:url('goods/goods',array('pid'=>$list['pid'],'token'=>$token))}">
+                            <b  class="prtitle">{$list.Name}</b>
+                            <b class="tc "   ><span class="Price"  >{$list.Price}</span><br><span class="rmb" style="font-size: 10px;">${$list.rmb}</span></b>
+                            <button class="btn btn-default vol" style="background:#ff3e60; color: #FFFFFF;"  >{$list.vol}亿</button>
+                        </a>
+                        </li>
+                        {/volist}
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </div>
+        <!--底部模块 E-->
+
+        <div class="clear"></div>
+        <div style="height: 50px"></div>
+        <!-- 弹框 -->
+
+    <script>
+        //选择国家语言
+        $(".sygq2").hide();
+        $(".sygq0").click(function () {
+            $(".sygq1").hide();
+            $(".sygq2").show();
+        });
+        $(".sygq2").click(function () {
+            $(".sygq1").hide();
+            $(".sygq2").hide();
+            var data={'lang':$(this).attr('lang')};
+            $.get("{:url('login/lang')}",data,function(){
+                location.reload();
+            })
+        });
+    </script>
+        <script type="text/javascript">
+
+            //setInterval('GuidanceTransformation()', 10000);
+            $(document).ready(function() {
+                //幻灯
+                $(function() {
+                    $("#touchSlider1").touchSlider(600, 300, true, 5000);
+                });
+                //内容切换
+                $('.news li').click(function() {
+                    $(this).addClass("cour").siblings().removeClass("cour");
+                    var index = $('.news li').index(this);
+                    $('.news-box').eq(index).addClass('pro_show').siblings().removeClass('pro_show');
+                });
+                //底部导航
+                $('.bottom-nav li').click(function() {
+                    $(this).addClass("butcour").siblings().removeClass("butcour");
+                })
+                //名师轮播
+                var li_l = $('#tutor li').length;
+                var t_w = $('#tutorlist').width();
+                var s_m = $('.switch').width()*2.5/100;
+                $('#tutor li').width(t_w);
+                $('#tutor li').css({'margin-right':s_m});
+                $('#tutor').width(li_l*(t_w+(s_m*(li_l-1))));
+                var list=$('#tutor li');
+                var k=0;
+                list.each(function(){
+                var i=$(this).index();
+                    $(this).click(function(){
+                      list.eq(i).fadeIn();
+                      list.not(list.eq(i)).fadeOut();
+                      k=i;
+                    });
+                });
+                //自动轮播.
+                setInterval(function(){
+                    k++;
+                    if(k>li_l-1){k=0}
+                    list.eq(k).fadeIn();
+                    list.not(list.eq(k)).fadeOut();
+                },5000);
+            });
+        </script>
+        <!-- 底部广告 -->
+        <script type="text/javascript">
+            var $a = $(".buttons a");
+            var $s = $(".buttons span");
+            var cArr = [{$plist}];
+            var index = 0;
+            var timer;
+            //上一张
+            function previmg() {
+                cArr.unshift(cArr[8]);
+                cArr.pop();
+                $(".list li").each(function(i, e) {
+                    $(e).removeClass().addClass(cArr[i]);
+                });
+                index--;
+                if(index < 0) {
+                    index = 8;
+                }
+                show();
+            }
+            //下一张
+            function nextimg() {
+                cArr.push(cArr[0]);
+                cArr.shift();
+                $(".list li").each(function(i, e) {
+                    $(e).removeClass().addClass(cArr[i]);
+                });
+                index++;
+                if(index > 8) {
+                    index = 0;
+                }
+                show();
+            }
+            //通过底下按钮点击切换
+            $a.each(function() {
+                $(this).click(function() {
+                    var myindex = $(this).index();
+                    var b = myindex - index;
+                    if(b == 0) {
+                        return;
+                    } else if(b > 0) {
+                        var newarr = cArr.splice(0, b);
+                        cArr = $.merge(cArr, newarr);
+                        $(".list li").each(function(i, e) {
+                            $(e).removeClass().addClass(cArr[i]);
+                        });
+                        index = myindex;
+                        show();
+                    } else if(b < 0) {
+
+                        cArr.reverse();
+                        var oldarr = cArr.splice(0, -b);
+                        cArr = $.merge(cArr, oldarr);
+                        cArr.reverse();
+                        $(".list li").each(function(i, e) {
+                            $(e).removeClass().addClass(cArr[i]);
+                        });
+                        index = myindex;
+                        show();
+                    }
+                })
+            });
+            //改变底下按钮的背景色
+            function show() {
+                $($s).eq(index).addClass("blue").parent().siblings().children().removeClass("blue");
+            }
+            //点击class为p4的元素触发下一张照片的函数
+            $(document).on("click", ".p4", function() {
+                clearInterval(timer);
+                nextimg();
+                return false;
+            });
+            // 进入页面自动开始定时器
+            timer = setInterval(nextimg, 2500);
+
+        </script>
+
+        <script type="text/javascript" src="/index/js/swiper-bundle.min.js"></script>
+        <script>
+            //新选项卡切换效果
+            $(function () {
+                // intervalData(true);
+                setInterval(function () {
+                    // intervalData(false)
+                }, 6000)
+
+                $(".nav-tabs li").click(function () {
+                    $(".nav-tabs li").removeClass('nav-active');
+                    $(this).addClass('nav-active');
+                    if ($(this).attr('data-type') == 1) {
+                        $("#performer").hide();
+                        $("#turnover").show();
+                        $(".performer-classifytwo").show();
+                        $(".performer-classifyone").hide();
+                    } else {
+                        $("#performer").show();
+                        $("#turnover").hide();
+                        $(".performer-classifyone").show();
+                        $(".performer-classifytwo").hide();
+                    }
+                })
+            })
+
+            //数值信息轮播
+            // $('.trade_list').html(html)
+            var swiper = new Swiper('.trade', {
+                slidesPerView: 3,
+                spaceBetween: 30,
+                slidesPerGroup: 3,
+                loop: false,//是否循环
+                loopFillGroupWithBlank: true,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                }
+            });
+
+            //快捷菜单轮播
+            var swiper = new Swiper('.features_boxs', {
+                slidesPerView: 4,
+                spaceBetween: 30,
+                slidesPerGroup: 4,
+                loop: false,//是否循环
+                loopFillGroupWithBlank: true,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                }
+            });
+        </script>
+
+        <script>
+           setInterval("ajaxpros()",2000);
+			function ajaxpros(){
+				 var geturl = "/index/index/ajaxindexzd";
+				 var type = '';
+				$.get(geturl,function(data){
+					if (data) {
+						data = jQuery.parseJSON(Base64.decode(data)); 
+						$.each(data.zd,function(k,v){
+							$('#zd'+v.pid+' .prtitle').html(v.ptitle);
+							$('#zd'+v.pid+' .Price').html(v.Price);
+							$('#zd'+v.pid+' .DiffRate').html(v.DiffRate+'%');
+							 $('#zd'+v.pid+' .rmb').html('$'+v.rmb);
+							$('#kj'+v.pid+' .prtitle').html(v.ptitle);
+							$('#kj'+v.pid+' .Price').html(v.Price);
+							$('#kj'+v.pid+' .DiffRate').html(v.DiffRate+'%');
+                            $('#kj'+v.pid+' .rmb').html('$'+v.rmb);
+							if(v.isup == 1){
+								$('#zd'+v.pid+' .Price').addClass('rise');
+								$('#zd'+v.pid+' .Price').removeClass('fall');
+								$('#kj'+v.pid+' .Price').addClass('rise');
+								$('#kj'+v.pid+' .Price').removeClass('fall');
+							}else if(v.isup == 0){
+								$('#zd'+v.pid+' .Price').removeClass('rise');
+								$('#zd'+v.pid+' .Price').addClass('fall');
+								$('#kj'+v.pid+' .Price').removeClass('rise');
+								$('#kj'+v.pid+' .Price').addClass('fall');
+							}
+							
+							if(v.DiffRate >= 0){
+								$('#zd'+v.pid+' .DiffRate').addClass('rise-value');
+								$('#zd'+v.pid+' .DiffRate').removeClass('fall-value');
+								$('#kj'+v.pid+' .DiffRate').addClass('rise');
+								$('#kj'+v.pid+' .DiffRate').removeClass('fall');
+							}else{
+								$('#zd'+v.pid+' .DiffRate').removeClass('rise-value');
+								$('#zd'+v.pid+' .DiffRate').addClass('fall-value');
+								$('#kj'+v.pid+' .DiffRate').removeClass('rise');
+								$('#kj'+v.pid+' .DiffRate').addClass('fall');
+							}
+						});
+
+						$.each(data.cj,function(k,v){
+							$('#cj'+v.pid+' .prtitle').html(v.ptitle);
+							$('#cj'+v.pid+' .Price').html(v.Price);
+							$('#cj'+v.pid+' .vol').html(v.vol);
+							$('#cj'+v.pid+' .rmb').html('￥'+v.rmb);
+							if(v.isup == 1){
+								$('#cj'+v.pid+' .Price').addClass('rise');
+								$('#cj'+v.pid+' .Price').removeClass('fall');
+							}else if(v.isup == 0){
+								$('#cj'+v.pid+' .Price').removeClass('rise');
+								$('#cj'+v.pid+' .Price').addClass('fall');
+							}
+						});
+					}
+				});
+			}
+        </script>
+        <script type="text/javascript" src="/static/index/layui/layui.js"></script>
+        <script>
+            layui.use(['layer', 'form'], function(){
+                var layer = layui.layer
+                    ,form = layui.form;
+            });
+
+            function kaifaing(){
+                layer.msg(ind_cbkzzkfz);
+            };
+        </script>
+
+        {include file="foot" /}

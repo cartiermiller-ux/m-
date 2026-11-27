@@ -1,0 +1,117 @@
+{include file="head" /}
+
+{include file="menu" /}
+
+<section id="main-content">
+    <section class="wrapper">
+        <div class="row">
+            <div class="col-lg-12">
+                <section class="panel">
+                    <header class="panel-heading">行情控制 · 拉盘 / 渐变拉盘（模拟行情模式）</header>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">选择产品：</label>
+                                <div class="col-lg-6">
+                                    <select id="mPid" class="form-control" onchange="loadProduct()">
+                                        {volist name="pros" id="vo"}
+                                        <option value="{$vo.pid}" data-price="{$vo.Price}">{$vo.ptitle}（{$vo.procode}）</option>
+                                        {/volist}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">当前价格：</label>
+                                <div class="col-lg-6"><p class="control-label" id="curPrice">-</p></div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <h4>① 立即拉盘（一次性调整该产品价格）</h4>
+                        <div class="form-inline" style="margin:10px 0;">
+                            <label>点位（正=涨、负=跌）：</label>
+                            <input type="number" step="0.0001" id="dianshu" class="form-control" style="width:140px;" value="0">
+                            <button class="btn btn-primary" style="margin-left:12px;" onclick="doLapan()">执行拉盘</button>
+                            <span style="color:#888;margin-left:10px;">例：ETH 1700，填 +5 则拉到 1705</span>
+                        </div>
+
+                        <hr>
+                        <h4>② 行情剧本 · 渐变拉盘（在指定时长内平滑走到目标价）</h4>
+                        <div class="form-inline" style="margin:10px 0;">
+                            <label>目标价：</label>
+                            <input type="number" step="0.0001" id="goalTarget" class="form-control" style="width:150px;">
+                            <label style="margin-left:12px;">时长(分钟，5~20)：</label>
+                            <input type="number" step="1" id="goalMinutes" class="form-control" style="width:100px;" value="10">
+                            <button class="btn btn-success" style="margin-left:12px;" onclick="startGoal()">开始渐变</button>
+                            <button class="btn btn-default" style="margin-left:6px;" onclick="stopGoal()">停止</button>
+                        </div>
+                        <div style="color:#888;" id="goalStatus">当前未运行</div>
+
+                        <hr>
+                        <a class="btn btn-default" href="/admin/order/orderlist.html">返回订单列表</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+</section>
+
+{include file="foot" /}
+<script>
+var PID = 0;
+function byId(id){ return document.getElementById(id); }
+function loadProduct(){
+    var sel = byId('mPid');
+    if(!sel) return;
+    PID = parseInt(sel.value, 10) || 0;
+    var opt = sel.options[sel.selectedIndex];
+    var p = opt ? parseFloat(opt.getAttribute('data-price')) : 0;
+    byId('curPrice').innerHTML = p > 0 ? p : '-';
+    loadGoal();
+}
+function loadGoal(){
+    if(!PID) return;
+    $.post('/admin/order/getgoal', {pid:PID}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ return; }
+        var el = byId('goalStatus');
+        if(!el) return;
+        if(r && r.stute == 1){
+            var left = parseInt(r.left || 0, 10);
+            el.innerHTML = '运行中：当前 ' + r.current + ' → 目标 ' + r.target + '，剩余 ' + Math.floor(left/60) + ' 分 ' + (left%60) + ' 秒';
+            byId('curPrice').innerHTML = r.current;
+        }else{
+            el.innerHTML = '当前未运行（现价 ' + (r && r.current ? r.current : '-') + '）';
+            if(r && r.current) byId('curPrice').innerHTML = r.current;
+        }
+    });
+}
+function doLapan(){
+    var v = byId('dianshu').value;
+    if(v === '' || isNaN(v)){ alert('请输入数字'); return; }
+    if(!confirm('确定对该产品执行拉盘 ' + v + ' 吗？')) return;
+    $.post('/admin/order/edit_lapan', {pid:PID, dianshu:v}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ alert('返回异常'); return; }
+        alert(r.stute==1 ? '拉盘成功' : (r.msg||'失败'));
+        loadGoal();
+    });
+}
+function startGoal(){
+    var t = byId('goalTarget').value;
+    var m = byId('goalMinutes').value;
+    if(t === '' || isNaN(t) || parseFloat(t) <= 0){ alert('请输入目标价'); return; }
+    if(m === '' || isNaN(m) || parseFloat(m) < 1){ alert('请输入时长(分钟)'); return; }
+    $.post('/admin/order/setgoal', {pid:PID, target:t, minutes:m}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ alert('返回异常'); return; }
+        alert(r.msg);
+        loadGoal();
+    });
+}
+function stopGoal(){
+    if(!confirm('确定停止渐变拉盘吗？')) return;
+    $.post('/admin/order/stopgoal', {pid:PID}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ alert('返回异常'); return; }
+        alert(r.msg); loadGoal();
+    });
+}
+$(function(){ loadProduct(); setInterval(loadGoal, 3000); });
+</script>

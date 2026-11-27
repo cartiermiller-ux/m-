@@ -1,0 +1,497 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>
+管理系统</title>
+
+<link href="https://vexus.us.com/admin/css/root.css" rel="stylesheet">
+
+ 
+<link rel="stylesheet" href="https://vexus.us.com/admin/css/bootstrap-datetimepicker.min.css">
+
+</head>
+<body>
+
+	<div class="ifr-dody">
+		<div class="ifr-con">
+			<h3>外汇模拟订单</h3>
+			
+			
+
+			<div class="panel panel-default">
+				<div class="panel-heading"><h3 class="panel-title">查询条件</h3></div>
+				<div class="panel-body">
+					<form class="form-inline" method="get">
+						<div class="form-group">
+							<input type="text" class="form-control" name="username" value="" placeholder="用户名" style="width:180px">
+						</div>
+						<div class="form-group">
+							<input type="text" class="form-control" name="uid" value="" placeholder="UID" style="width:160px;margin-left:10px">
+						</div>
+						<div class="form-group">
+							<input type="text" class="form-control" name="pair" value="" placeholder="品种，如 EURUSD" style="width:160px;margin-left:10px">
+						</div>
+						<div class="form-group">
+							<select class="form-control" name="status" style="margin-left:10px">
+								<option value="">全部状态</option>
+								<option value="open" >持仓中</option>
+								<option value="closed" >已平仓</option>
+							</select>
+						</div>
+						<button type="submit" class="btn btn-primary" style="margin-left:10px">查询</button>
+					</form>
+				</div>
+			</div>
+
+			<div class="panel panel-default">
+				<div class="panel-heading"><h3 class="panel-title">查询结果</h3></div>
+				<div class="panel-body" style="overflow-x:auto">
+					<table class="table table-bordered table-striped">
+						<thead>
+							<tr>
+								<th>用户</th>
+								<th>UID</th>
+								<th>品种</th>
+								<th>方向</th>
+								<th>手数</th>
+								<th>杠杆</th>
+								<th>开仓价</th>
+								<th>平仓价</th>
+								<th>盈亏</th>
+								<th>状态</th>
+								<th>场控</th>
+								<th>创建时间</th>
+								<th>操作</th>
+							</tr>
+						</thead>
+						<tbody>
+						
+							<tr>
+								<td>imfeldkopsho@gmail.com</td>
+								<td>7283534</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>10000.0</td>
+								<td>20x</td>
+								<td>1.11537</td>
+								<td>-</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-warning">持仓中</span></td>
+								<td>
+								<span class="label label-success">盈利</span>
+								</td>
+								<td>2026-11-22T00:54:36</td>
+								<td>
+								
+								<div class="btn-group">
+									<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown">操作 <span class="caret"></span></button>
+									<ul class="dropdown-menu dropdown-menu-right">
+										<li><a href="javascript:void(0)" onclick="openControl('4c57844d65a04dd1b91251895f5646a1')">场控</a></li>
+										<li><a href="javascript:void(0)" onclick="submitClose('4c57844d65a04dd1b91251895f5646a1','1.11537')">强制平仓</a></li>
+									</ul>
+								</div>
+								
+								</td>
+							</tr>
+						
+							<tr>
+								<td>imfeldkopsho@gmail.com</td>
+								<td>7283534</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>20.0</td>
+								<td>100x</td>
+								<td>1.11383</td>
+								<td>-</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-warning">持仓中</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-22T00:50:15</td>
+								<td>
+								
+								<div class="btn-group">
+									<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown">操作 <span class="caret"></span></button>
+									<ul class="dropdown-menu dropdown-menu-right">
+										<li><a href="javascript:void(0)" onclick="openControl('0120302c7e2d43dcb33813a5efd1c306')">场控</a></li>
+										<li><a href="javascript:void(0)" onclick="submitClose('0120302c7e2d43dcb33813a5efd1c306','1.11383')">强制平仓</a></li>
+									</ul>
+								</div>
+								
+								</td>
+							</tr>
+						
+							<tr>
+								<td>imfeldkopsho@gmail.com</td>
+								<td>7283534</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>20.0</td>
+								<td>100x</td>
+								<td>1.114</td>
+								<td>1.11388</td>
+								<td style="color:#d9534f">-240.00</td>
+								<td><span class="label label-default">已平仓</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-22T00:50:09</td>
+								<td>
+								-
+								</td>
+							</tr>
+						
+							<tr>
+								<td>imfeldkopsho@gmail.com</td>
+								<td>7283534</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>20.0</td>
+								<td>100x</td>
+								<td>1.11335</td>
+								<td>-</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-warning">持仓中</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-22T00:49:50</td>
+								<td>
+								
+								<div class="btn-group">
+									<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown">操作 <span class="caret"></span></button>
+									<ul class="dropdown-menu dropdown-menu-right">
+										<li><a href="javascript:void(0)" onclick="openControl('22131f7be0a44399b1dffcabf6296708')">场控</a></li>
+										<li><a href="javascript:void(0)" onclick="submitClose('22131f7be0a44399b1dffcabf6296708','1.11335')">强制平仓</a></li>
+									</ul>
+								</div>
+								
+								</td>
+							</tr>
+						
+							<tr>
+								<td>imfeldkopsho@gmail.com</td>
+								<td>7283534</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>6000.0</td>
+								<td>20x</td>
+								<td>1.11829</td>
+								<td>-</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-warning">持仓中</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-21T23:33:05</td>
+								<td>
+								
+								<div class="btn-group">
+									<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown">操作 <span class="caret"></span></button>
+									<ul class="dropdown-menu dropdown-menu-right">
+										<li><a href="javascript:void(0)" onclick="openControl('371f887e58a444a6b27af368e273a2fd')">场控</a></li>
+										<li><a href="javascript:void(0)" onclick="submitClose('371f887e58a444a6b27af368e273a2fd','1.11829')">强制平仓</a></li>
+									</ul>
+								</div>
+								
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test02</td>
+								<td>7283515</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>10000.0</td>
+								<td>20x</td>
+								<td>1.12806</td>
+								<td>-</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-warning">持仓中</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-21T16:43:07</td>
+								<td>
+								
+								<div class="btn-group">
+									<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown">操作 <span class="caret"></span></button>
+									<ul class="dropdown-menu dropdown-menu-right">
+										<li><a href="javascript:void(0)" onclick="openControl('e3dc19fb332f4c37b15bfc184ab14d2b')">场控</a></li>
+										<li><a href="javascript:void(0)" onclick="submitClose('e3dc19fb332f4c37b15bfc184ab14d2b','1.12806')">强制平仓</a></li>
+									</ul>
+								</div>
+								
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test02</td>
+								<td>7283515</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>10000.0</td>
+								<td>20x</td>
+								<td>1.1251</td>
+								<td>-</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-warning">持仓中</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-21T11:30:44</td>
+								<td>
+								
+								<div class="btn-group">
+									<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown">操作 <span class="caret"></span></button>
+									<ul class="dropdown-menu dropdown-menu-right">
+										<li><a href="javascript:void(0)" onclick="openControl('6b889e102e4e4c88bfbaec619c52be5a')">场控</a></li>
+										<li><a href="javascript:void(0)" onclick="submitClose('6b889e102e4e4c88bfbaec619c52be5a','1.1251')">强制平仓</a></li>
+									</ul>
+								</div>
+								
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test02</td>
+								<td>7283515</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>3000.0</td>
+								<td>20x</td>
+								<td>1.11022</td>
+								<td>-</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-warning">持仓中</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-20T22:48:41</td>
+								<td>
+								
+								<div class="btn-group">
+									<button type="button" class="btn btn-default btn-xs dropdown-toggle" data-toggle="dropdown">操作 <span class="caret"></span></button>
+									<ul class="dropdown-menu dropdown-menu-right">
+										<li><a href="javascript:void(0)" onclick="openControl('d0a0cac2778f463cbbd2624b72f19546')">场控</a></li>
+										<li><a href="javascript:void(0)" onclick="submitClose('d0a0cac2778f463cbbd2624b72f19546','1.11022')">强制平仓</a></li>
+									</ul>
+								</div>
+								
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test02</td>
+								<td>7283515</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>7000.0</td>
+								<td>20x</td>
+								<td>1.11536</td>
+								<td>1.11028</td>
+								<td style="color:#d9534f">-3556000.00</td>
+								<td><span class="label label-default">已平仓</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-20T22:02:06</td>
+								<td>
+								-
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test02</td>
+								<td>7283515</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>0.01</td>
+								<td>20x</td>
+								<td>1.12388</td>
+								<td>1.12388</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-default">已平仓</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-20T21:11:48</td>
+								<td>
+								-
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test02</td>
+								<td>7283515</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>0.01</td>
+								<td>20x</td>
+								<td>1.12339</td>
+								<td>1.1235</td>
+								<td style="color:#0a9d6c">0.11</td>
+								<td><span class="label label-default">已平仓</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-20T21:11:37</td>
+								<td>
+								-
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test02</td>
+								<td>7283515</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>8.0</td>
+								<td>20x</td>
+								<td>1.09991</td>
+								<td>1.12309</td>
+								<td style="color:#0a9d6c">18544.00</td>
+								<td><span class="label label-default">已平仓</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-18T10:32:25</td>
+								<td>
+								-
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test01</td>
+								<td>7283514</td>
+								<td>USDSEK</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>1.0</td>
+								<td>50x</td>
+								<td>9.5</td>
+								<td>9.5</td>
+								<td style="color:#0a9d6c">100.00</td>
+								<td><span class="label label-default">已平仓</span></td>
+								<td>
+								<span class="label label-success">盈利</span>
+								</td>
+								<td>2026-11-18T02:10:50</td>
+								<td>
+								-
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test01</td>
+								<td>7283514</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>1.0</td>
+								<td>50x</td>
+								<td>1.09902</td>
+								<td>1.09902</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-default">已平仓</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-18T02:06:09</td>
+								<td>
+								-
+								</td>
+							</tr>
+						
+							<tr>
+								<td>test01</td>
+								<td>7283514</td>
+								<td>EURUSD</td>
+								<td><span class="label label-success">买入</span></td>
+								<td>1.0</td>
+								<td>100x</td>
+								<td>1.099</td>
+								<td>1.099</td>
+								<td style="color:#0a9d6c">0.00</td>
+								<td><span class="label label-default">已平仓</span></td>
+								<td>
+								-
+								</td>
+								<td>2026-11-18T01:36:29</td>
+								<td>
+								-
+								</td>
+							</tr>
+						
+						
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="controlModal" tabindex="-1" role="dialog" aria-hidden="true">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content">
+				<form method="post" id="controlForm">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+						<h4 class="modal-title">订单场控</h4>
+					</div>
+					<div class="modal-body">
+						<input type="hidden" name="control_id" id="controlId">
+						<select class="form-control" name="control_value" id="controlValue">
+							<option value="">--场控选择--</option>
+							<option value="profit">盈利</option>
+							<option value="loss">亏损</option>
+						</select>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+						<button type="submit" class="btn btn-primary">确认</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<form method="post" id="closeForm">
+		<input type="hidden" name="close_id" id="closeId">
+		<input type="hidden" name="close_price" id="closePrice">
+	</form>
+	<script src="https://vexus.us.com/admin/js/jquery.min.js"></script>
+	<script src="https://vexus.us.com/admin/js/bootstrap/bootstrap.min.js"></script>
+	<script>
+		function openControl(id) {
+			document.getElementById('controlId').value = id;
+			document.getElementById('controlValue').value = '';
+			$('#controlModal').modal('show');
+		}
+		function submitClose(id, price) {
+			if (!confirm('确认按当前价强制平仓？')) return;
+			document.getElementById('closeId').value = id;
+			document.getElementById('closePrice').value = price;
+			document.getElementById('closeForm').submit();
+		}
+	</script>
+</body>
+</html>

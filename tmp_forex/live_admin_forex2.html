@@ -1,0 +1,244 @@
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>
+管理系统</title>
+
+<link href="https://vexus.us.com/admin/css/root.css" rel="stylesheet">
+
+ 
+<link rel="stylesheet" href="https://vexus.us.com/admin/css/bootstrap-datetimepicker.min.css">
+
+</head>
+<body>
+
+	<div class="ifr-dody">
+		<div class="ifr-con">
+			<h3>外汇模拟交易配置</h3>
+			
+			<div class="panel panel-default">
+				<div class="panel-heading"><h3 class="panel-title">基础配置</h3></div>
+				<div class="panel-body">
+					<form class="form-horizontal" method="post" id="cfgForm">
+						<input type="hidden" name="config" id="configInput">
+						<div class="form-group">
+							<label class="col-sm-2 control-label">模拟交易总开关</label>
+							<div class="col-sm-4">
+								<select class="form-control" id="enabled">
+									<option value="1">启用</option>
+									<option value="0">暂停</option>
+								</select>
+							</div>
+							<label class="col-sm-2 control-label">初始虚拟资金（USD）</label>
+							<div class="col-sm-4">
+								<input type="number" class="form-control" id="initialBalance" min="0" step="1000">
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-2 control-label">默认杠杆</label>
+							<div class="col-sm-4">
+								<input type="number" class="form-control" id="defaultLeverage" min="1" step="1">
+							</div>
+							<label class="col-sm-2 control-label">可选杠杆</label>
+							<div class="col-sm-4">
+								<input type="text" class="form-control" id="leverageOptions" placeholder="1,10,20,50,100">
+							</div>
+						</div>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">止盈止损控制</label>
+          <div class="col-sm-10" style="padding-top:7px">
+            <label style="margin-right:18px"><input type="checkbox" id="tpslEnabled"> 启用止盈止损</label>
+            <label style="margin-right:18px"><input type="checkbox" id="slEnabled"> 允许止损</label>
+            <label><input type="checkbox" id="tpEnabled"> 允许止盈</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-sm-2 control-label">拉盘上浮</label>
+          <div class="col-sm-10" style="padding-top:7px">
+            <label style="margin-right:18px"><input type="checkbox" id="rampEnabled"> 启用拉盘上浮</label>
+            <label style="margin-right:10px">上浮时间(秒)</label>
+            <input type="number" class="form-control" id="rampSeconds" min="0" step="1" style="width:100px;display:inline-block" value="60">
+            <label style="margin-left:14px;margin-right:10px">上浮幅度(%)</label>
+            <input type="number" class="form-control" id="rampPercent" min="0" step="0.01" style="width:100px;display:inline-block" value="0.5">
+          </div>
+        </div>
+
+						<div class="form-group">
+							<label class="col-sm-2 control-label">点差（pip）</label>
+							<div class="col-sm-4">
+								<input type="number" class="form-control" id="spread" min="0" step="0.1">
+							</div>
+							<label class="col-sm-2 control-label">手续费</label>
+							<div class="col-sm-4">
+								<input type="number" class="form-control" id="commission" min="0" step="0.01">
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<div class="panel panel-default">
+				<div class="panel-heading"><h3 class="panel-title">可交易品种</h3></div>
+				<div class="panel-body">
+					<table class="table table-bordered table-striped">
+						<thead>
+							<tr>
+								<th style="width:80px">启用</th>
+								<th>品种</th>
+								<th>TradingView 代码</th>
+								<th>基础货币</th>
+								<th>报价货币</th>
+								<th>小数位</th>
+								<th>操作</th>
+							</tr>
+						</thead>
+						<tbody id="pairsBody"></tbody>
+					</table>
+				</div>
+			</div>
+
+
+			<div class="panel panel-default">
+				<div class="panel-heading"><h3 class="panel-title">新增交易品种</h3></div>
+				<div class="panel-body">
+					<div class="form-inline">
+						<input type="text" class="form-control" id="newCode" placeholder="代码，如 USDSEK" style="width:150px">
+						<input type="text" class="form-control" id="newName" placeholder="名称，如 USD/SEK" style="width:150px;margin-left:8px">
+						<input type="text" class="form-control" id="newTv" placeholder="TV代码，如 FX:USDSEK" style="width:180px;margin-left:8px">
+						<input type="text" class="form-control" id="newBase" placeholder="基础货币 USD" style="width:120px;margin-left:8px">
+						<input type="text" class="form-control" id="newQuote" placeholder="报价货币 SEK" style="width:120px;margin-left:8px">
+						<input type="number" class="form-control" id="newDecimals" placeholder="小数位" value="5" style="width:90px;margin-left:8px">
+						<input type="number" class="form-control" id="newPip" placeholder="pip" value="0.0001" step="0.0001" style="width:100px;margin-left:8px">
+						<button type="button" class="btn btn-primary" id="addPairBtn" style="margin-left:8px">添加品种</button>
+					</div>
+					<div class="help-block" style="margin-top:8px">添加后点击保存配置，前台外汇模拟盘会立即出现新品种。</div>
+				</div>
+			</div>
+
+			<div class="form-group">
+				<div class="col-sm-12">
+					<button type="button" class="btn btn-primary" id="saveBtn">保存配置</button>
+					<a class="btn btn-default" href="/tradfi/forex/" target="_blank">打开外汇模拟交易页</a>
+				</div>
+			</div>
+		</div>
+	</div>
+<script>
+var cfg = {"enabled":true,"initial_balance":100000,"default_leverage":100,"leverage_options":[1,10,20,50,100],"spread_pips":0.3,"commission":0,"pairs":{"EURUSD":{"name":"EUR/USD","tv":"FX:EURUSD","base":"EUR","quote":"USD","pip":0.0001,"decimals":5},"GBPUSD":{"name":"GBP/USD","tv":"FX:GBPUSD","base":"GBP","quote":"USD","pip":0.0001,"decimals":5},"USDJPY":{"name":"USD/JPY","tv":"FX:USDJPY","base":"USD","quote":"JPY","pip":0.01,"decimals":3},"AUDUSD":{"name":"AUD/USD","tv":"FX:AUDUSD","base":"AUD","quote":"USD","pip":0.0001,"decimals":5},"USDCAD":{"name":"USD/CAD","tv":"FX:USDCAD","base":"USD","quote":"CAD","pip":0.0001,"decimals":5},"USDCHF":{"name":"USD/CHF","tv":"FX:USDCHF","base":"USD","quote":"CHF","pip":0.0001,"decimals":5},"NZDUSD":{"name":"NZD/USD","tv":"FX:NZDUSD","base":"NZD","quote":"USD","pip":0.0001,"decimals":5},"EURJPY":{"name":"EUR/JPY","tv":"FX:EURJPY","base":"EUR","quote":"JPY","pip":0.01,"decimals":3}},"tpsl_enabled":true,"stop_loss_enabled":true,"take_profit_enabled":true,"ramp_up_enabled":true,"ramp_up_seconds":60,"ramp_up_percent":0.0066};
+if (!cfg || typeof cfg !== 'object') cfg = {};
+if (!cfg.pairs || typeof cfg.pairs !== 'object') cfg.pairs = {};
+if (typeof cfg.initial_balance === 'undefined') cfg.initial_balance = 100000;
+if (typeof cfg.leverage_options === 'undefined') cfg.leverage_options = [1,10,20,50,100];
+if (typeof cfg.default_leverage === 'undefined') cfg.default_leverage = 100;
+if (typeof cfg.spread_pips === 'undefined') cfg.spread_pips = 1.2;
+if (typeof cfg.commission === 'undefined') cfg.commission = 0;
+if (typeof cfg.enabled === 'undefined') cfg.enabled = true;
+
+var allPairs = {};
+Object.keys(cfg.pairs).forEach(function(k){ allPairs[k] = cfg.pairs[k]; });
+
+document.getElementById('enabled').value = cfg.enabled === false ? '0' : '1';
+document.getElementById('initialBalance').value = Number(cfg.initial_balance) || 100000;
+document.getElementById('defaultLeverage').value = Number(cfg.default_leverage) || 100;
+document.getElementById('leverageOptions').value = (cfg.leverage_options || []).join(',');
+        document.getElementById('tpslEnabled').checked = cfg.tpsl_enabled !== false;
+        document.getElementById('slEnabled').checked = cfg.stop_loss_enabled !== false;
+        document.getElementById('tpEnabled').checked = cfg.take_profit_enabled !== false;
+        document.getElementById('rampEnabled').checked = cfg.ramp_up_enabled === true;
+        document.getElementById('rampSeconds').value = Number(cfg.ramp_up_seconds) || 60;
+        document.getElementById('rampPercent').value = Number(cfg.ramp_up_percent) || 0.5;
+document.getElementById('spread').value = Number(cfg.spread_pips) || 1.2;
+document.getElementById('commission').value = Number(cfg.commission) || 0;
+
+var tbody = document.getElementById('pairsBody');
+function renderPairs(){
+  tbody.innerHTML = '';
+  Object.keys(allPairs).forEach(function(k){
+    var p = allPairs[k];
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><input type="checkbox" data-pair="'+k+'" checked></td>'
+      + '<td>'+(p.name || k)+'</td>'
+      + '<td>'+(p.tv || '')+'</td>'
+      + '<td>'+(p.base || '')+'</td>'
+      + '<td>'+(p.quote || '')+'</td>'
+      + '<td>'+(p.decimals == null ? 5 : p.decimals)+'</td>'
+      + '<td><button type="button" class="btn btn-xs btn-danger" data-del="'+k+'">删除</button></td>';
+    tbody.appendChild(tr);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-del]'), function(b){
+    b.onclick = function(){
+      delete allPairs[b.getAttribute('data-del')];
+      renderPairs();
+    };
+  });
+}
+renderPairs();
+
+document.getElementById('addPairBtn').addEventListener('click', function(){
+  var code = (document.getElementById('newCode').value || '').trim().toUpperCase();
+  var name = (document.getElementById('newName').value || '').trim();
+  var tv = (document.getElementById('newTv').value || '').trim();
+  var base = (document.getElementById('newBase').value || '').trim().toUpperCase();
+  var quote = (document.getElementById('newQuote').value || '').trim().toUpperCase();
+  if (!/^[A-Z0-9]{3,16}$/.test(code)) { alert('请输入有效品种代码，例如 USDSEK'); return; }
+  if (!name) name = base && quote ? base + '/' + quote : code;
+  if (!tv) tv = 'FX:' + code;
+  if (!/^[A-Z]{3}$/.test(base) || !/^[A-Z]{3}$/.test(quote)) { alert('基础货币和报价货币必须是 3 位代码'); return; }
+  allPairs[code] = {
+    name: name, tv: tv, base: base, quote: quote,
+    decimals: Number(document.getElementById('newDecimals').value) || 5,
+    pip: Number(document.getElementById('newPip').value) || 0.0001
+  };
+  renderPairs();
+  document.getElementById('newCode').value = '';
+  document.getElementById('newName').value = '';
+  document.getElementById('newTv').value = '';
+});
+
+document.getElementById('saveBtn').addEventListener('click', function(){
+  var selected = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function(cb){
+    if (cb.checked) {
+      var k = cb.getAttribute('data-pair');
+      if (allPairs[k]) selected[k] = allPairs[k];
+    }
+  });
+  var lev = document.getElementById('leverageOptions').value.split(',').map(function(x){return Number(x.trim());}).filter(function(x){return x > 0;});
+  if (!lev.length) lev = [1];
+  cfg.enabled = document.getElementById('enabled').value === '1';
+  cfg.initial_balance = Number(document.getElementById('initialBalance').value) || 0;
+  cfg.default_leverage = Number(document.getElementById('defaultLeverage').value) || 1;
+  cfg.leverage_options = lev;
+        cfg.tpsl_enabled = document.getElementById('tpslEnabled').checked;
+        cfg.stop_loss_enabled = document.getElementById('slEnabled').checked;
+        cfg.take_profit_enabled = document.getElementById('tpEnabled').checked;
+        cfg.ramp_up_enabled = document.getElementById('rampEnabled').checked;
+        cfg.ramp_up_seconds = Number(document.getElementById('rampSeconds').value) || 0;
+        cfg.ramp_up_percent = Number(document.getElementById('rampPercent').value) || 0;
+  cfg.spread_pips = Number(document.getElementById('spread').value) || 0;
+  cfg.commission = Number(document.getElementById('commission').value) || 0;
+  cfg.pairs = selected;
+  document.getElementById('configInput').value = JSON.stringify(cfg);
+  document.getElementById('cfgForm').submit();
+});
+</script>
+</body>
+</html>

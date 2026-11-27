@@ -1,0 +1,50 @@
+/* Visual-only theme for native trade pages. No width/height/layout changes. */
+.trade-box-top .top-right{background:#0f0d1d!important;border-left:1px solid rgba(255,255,255,.08)!important}
+.trade-box-top .top-right .place-order-container-common{background:#0f0d1d!important;color:#f5f3ff!important}
+.trade-box-top .top-middle{background:#0f0d1d!important}
+.trade-box-bottom{background:#0b0914!important}
+.trade-box-top .top-right input,
+.trade-box-top .top-right select,
+.trade-box-top .top-right textarea{
+  background:#171426!important;color:#fff!important;border-radius:9px!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)!important;outline:none!important;
+}
+.trade-box-top .top-right button,
+.trade-box-top .top-right .buy-but,
+.trade-box-top .top-right .sell-but,
+.trade-box-top .top-right .btn{
+  border-radius:9px!important;
+}
+/* ── 2026-11-22 修复：做多/做空方向按钮选中态 ──────────────────────────────
+   原规则把「买入/卖出」两个按钮都强制刷成固定渐变，导致组件切换的
+   .deliveryTypeActive / .deliveryTypeActiveRed 选中类被 !important 覆盖，
+   视觉上两个按钮永远同时“亮着”，看起来像点不动、选不了方向。
+   改为：默认灰底未选中；选中项才显示绿/红渐变 + 描边发光 + 勾选标记。 */
+.trade-box-top .top-right .buy-but,
+.trade-box-top .top-right .sell-but{
+  background:#232030!important;color:rgba(255,255,255,.72)!important;
+  cursor:pointer!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)!important;
+  transition:background .15s ease,box-shadow .15s ease,color .15s ease!important;
+  position:relative;
+}
+.trade-box-top .top-right .buy-but:hover,
+.trade-box-top .top-right .sell-but:hover{background:#2d2942!important;color:#fff!important}
+.trade-box-top .top-right .buy-but.deliveryTypeActive{
+  background:linear-gradient(135deg,#0ECB81,#0a9d6c)!important;color:#04150e!important;font-weight:700!important;
+  box-shadow:0 0 0 2px rgba(14,203,129,.55),0 6px 18px rgba(14,203,129,.35)!important;
+}
+.trade-box-top .top-right .sell-but.deliveryTypeActiveRed{
+  background:linear-gradient(135deg,#F6465D,#c72f45)!important;color:#fff!important;font-weight:700!important;
+  box-shadow:0 0 0 2px rgba(246,70,93,.55),0 6px 18px rgba(246,70,93,.35)!important;
+}
+.trade-box-top .top-right .buy-but.deliveryTypeActive::after,
+.trade-box-top .top-right .sell-but.deliveryTypeActiveRed::after{
+  content:"✓";position:absolute;top:1px;right:7px;font-size:11px;font-weight:700;opacity:.9;
+}
+.trade-box-top .top-right .trading-input-box,
+.trade-box-top .top-right .input-box,
+.trade-box-top .top-right .order-top-box,
+.trade-box-top .top-right .trading-session-box{
+  border-radius:9px!important;
+}

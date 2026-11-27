@@ -1,0 +1,142 @@
+{include file="head" /}
+
+{include file="menu" /}
+
+<section id="main-content">
+    <section class="wrapper">
+        <div class="row">
+            <div class="col-lg-12">
+                <section class="panel">
+                    <header class="panel-heading">
+                        单控操作 · 订单 #{$order.oid}
+                    </header>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">客户：</label>
+                                <div class="col-lg-6"><p class="control-label">{$order.nickname}（{$order.username}）</p></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">产品：</label>
+                                <div class="col-lg-6"><p class="control-label">{$order.ptitle}（pid={$order.pid}）</p></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">方向 / 杠杆 / 数量：</label>
+                                <div class="col-lg-6"><p class="control-label">{if $order.ostyle == 0}买涨{else/}买跌{/if} / {$order.code}X / {$order.onumber}</p></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">建仓价 / 平仓价：</label>
+                                <div class="col-lg-6"><p class="control-label">{$order.buyprice} / {$order.sellprice}</p></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">保证金 / 手续费：</label>
+                                <div class="col-lg-6"><p class="control-label">{$order.fee} / {$order.sx_fee}</p></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">状态：</label>
+                                <div class="col-lg-6"><p class="control-label">{if $order.ostaus == 1}已平仓{else/}持仓中{/if}</p></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">实际盈亏：</label>
+                                <div class="col-lg-6"><p class="control-label">{$order.ploss}</p></div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <h4>① 止盈 / 止损（% 保证金，到价系统自动平仓）</h4>
+                        <div class="form-inline" style="margin:10px 0;">
+                            <label>止盈 %：</label>
+                            <input type="number" step="0.01" id="tp" class="form-control" style="width:100px;" value="{if $order.stop_win}{$order.stop_win}{else/}0{/if}">
+                            <label style="margin-left:15px;">止损 %：</label>
+                            <input type="number" step="0.01" id="sl" class="form-control" style="width:100px;" value="{if $order.stop_loss}{$order.stop_loss}{else/}0{/if}">
+                            <button class="btn btn-success" style="margin-left:15px;" onclick="saveStop()">保存止盈止损</button>
+                            <span style="color:#888;margin-left:10px;">自动平仓金额 = 保证金 × 百分比；行情到价后系统自动平仓</span>
+                        </div>
+
+                        <hr>
+                        <h4>② 拉盘（调整 {$order.ptitle} 的产品价格，立即生效）</h4>
+                        <div class="form-inline" style="margin:10px 0;">
+                            <label>点位（正=涨、负=跌）：</label>
+                            <input type="number" step="0.0001" id="dianshu" class="form-control" style="width:140px;" value="0">
+                            <button class="btn btn-primary" style="margin-left:15px;" onclick="doLapan()">执行拉盘</button>
+                            <span style="color:#888;margin-left:10px;">例：ETH 价格 1696，填 +1 则拉到 1697（会触发该产品所有持仓单的浮动盈亏变化）</span>
+                        </div>
+
+                        <hr>
+                        <h4>③ 行情剧本 · 渐变拉盘（模拟行情模式）</h4>
+                        <div class="form-inline" style="margin:10px 0;">
+                            <label>目标价：</label>
+                            <input type="number" step="0.0001" id="goalTarget" class="form-control" style="width:140px;">
+                            <label style="margin-left:12px;">时长(分钟)：</label>
+                            <input type="number" step="1" id="goalMinutes" class="form-control" style="width:90px;" value="10">
+                            <button class="btn btn-primary" style="margin-left:12px;" onclick="startGoal()">开始渐变</button>
+                            <button class="btn btn-default" style="margin-left:6px;" onclick="stopGoal()">停止</button>
+                            <span id="goalStatus" style="margin-left:12px;color:#888;"></span>
+                        </div>
+                        <div style="color:#888;font-size:12px;">价格会在设定时长内平滑走到目标价并自动停止；需先开启“模拟行情模式”（配置管理 quote_mode=sim）。</div>
+
+                        <hr>
+                        <a class="btn btn-default" href="/admin/order/orderlist.html">返回订单列表</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+</section>
+
+{include file="foot" /}
+<script>
+var OID = {$order.oid};
+var PID = {$order.pid};
+function saveStop(){
+    var tp = $('#tp').val(), sl = $('#sl').val();
+    if(tp === '' || sl === ''){ alert('请填写止盈/止损百分比'); return; }
+    $.post('/admin/order/setstop', {oid:OID, stop_win:tp, stop_loss:sl}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ alert('返回异常'); return; }
+        alert(r.msg);
+        if(r.stute==1){ location.reload(); }
+    });
+}
+function loadGoal(){
+    $.post('/admin/order/getgoal', {pid:PID}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ return; }
+        var el = document.getElementById('goalStatus');
+        if(!el) return;
+        if(r && r.stute == 1){
+            var left = parseInt(r.left || 0, 10);
+            el.innerHTML = '运行中：当前 ' + r.current + ' → 目标 ' + r.target + '，剩余 ' + Math.floor(left/60) + ' 分 ' + (left%60) + ' 秒';
+        }else{
+            el.innerHTML = '当前未运行（现价 ' + (r && r.current ? r.current : '-') + '）';
+        }
+    });
+}
+function startGoal(){
+    var t = $('#goalTarget').val();
+    var m = $('#goalMinutes').val();
+    if(t === '' || isNaN(t) || parseFloat(t) <= 0){ alert('请输入目标价'); return; }
+    if(m === '' || isNaN(m) || parseFloat(m) < 1){ alert('请输入时长(分钟)'); return; }
+    $.post('/admin/order/setgoal', {pid:PID, target:t, minutes:m}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ alert('返回异常'); return; }
+        alert(r.msg);
+        if(r.stute == 1){ loadGoal(); }
+    });
+}
+function stopGoal(){
+    if(!confirm('确定停止渐变拉盘吗？')) return;
+    $.post('/admin/order/stopgoal', {pid:PID}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ alert('返回异常'); return; }
+        alert(r.msg); loadGoal();
+    });
+}
+setInterval(loadGoal, 3000);
+function doLapan(){
+    var v = $('#dianshu').val();
+    if(v === '' || isNaN(v)){ alert('请输入数字'); return; }
+    if(!confirm('确定对该产品执行拉盘 '+v+' 吗？')) return;
+    $.post('/admin/order/edit_lapan', {pid:PID, dianshu:v}, function(r){
+        try{ r = eval('('+r+')'); }catch(e){ alert('返回异常'); return; }
+        alert(r.stute==1 ? '拉盘成功，价格已调整' : (r.msg||'失败'));
+        if(r.stute==1){ location.reload(); }
+    });
+}
+</script>

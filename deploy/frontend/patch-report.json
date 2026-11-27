@@ -1,0 +1,122 @@
+﻿{
+    "generatedAt":  "2026-11-15 00:03:56 +08:00",
+    "script":  "patch-frontend.ps1",
+    "domain":  "your-domain.com",
+    "sourceDir":  "C:\\Users\\Admin\\Downloads\\Vexus虚拟货币交易所源码 Java多语言交易所现货合约闪兑\\Vexus虚拟货币交易所源码 Java多语言交易所现货合约闪兑\\前端wap+pc编译后\\zcx",
+    "outDir":  "C:\\vexus-test\\frontend_clean_generic",
+    "keepAppPackages":  false,
+    "source":  {
+                   "files":  844,
+                   "bytes":  42993269
+               },
+    "output":  {
+                   "files":  640,
+                   "bytes":  38521438
+               },
+    "wapApiExcluded":  {
+                           "files":  200,
+                           "bytes":  1521647
+                       },
+    "domainReplacements":  {
+                               "total":  5,
+                               "vexusSub":  1,
+                               "wss":  2,
+                               "https":  2,
+                               "bareFallback":  0,
+                               "files":  [
+                                             {
+                                                 "File":  "js/app.71218f6a.js",
+                                                 "Replacements":  3
+                                             },
+                                             {
+                                                 "File":  "js/chunk-91e00e56.ea6ad434.js",
+                                                 "Replacements":  1
+                                             },
+                                             {
+                                                 "File":  "wap/js/app.b1f9f5578f88f56a.js",
+                                                 "Replacements":  1
+                                             }
+                                         ]
+                           },
+    "htmlCleanup":  [
+                        {
+                            "File":  "index.html",
+                            "RemovedLines":  35,
+                            "BlockJsRefs":  1,
+                            "CdnjsRefs":  1,
+                            "RemovedAdBlock":  1,
+                            "TitleFixed":  true,
+                            "ResidualAdWords":  0
+                        },
+                        {
+                            "File":  "wap/index.html",
+                            "RemovedLines":  35,
+                            "BlockJsRefs":  1,
+                            "CdnjsRefs":  1,
+                            "RemovedAdBlock":  1,
+                            "TitleFixed":  true,
+                            "ResidualAdWords":  0
+                        }
+                    ],
+    "backdoorCleanup":  [
+                            {
+                                "File":  "js/chunk-66efdf58.8c9b61d3.js",
+                                "Action":  "iOS/Android 下载链接改跳 /wap/",
+                                "RemovedUchajq0":  1,
+                                "RemovedApkRef":  1
+                            },
+                            {
+                                "File":  "wap/js/app.b1f9f5578f88f56a.js",
+                                "Action":  "清空 getConditionUrl() 回传后门",
+                                "RemovedBytes":  647,
+                                "RemovedAnedhaudeRef":  1
+                            },
+                            {
+                                "File":  "wap/desk/manifest.json",
+                                "Action":  "PWA 名称去广告（yxymk.com）"
+                            },
+                            {
+                                "File":  "app.html",
+                                "Action":  "移除 asiaex-pro.com 来源注释"
+                            }
+                        ],
+    "deletedFiles":  [
+                         {
+                             "File":  "block.js",
+                             "Bytes":  2711,
+                             "Reason":  "F12 防调试脚本（卖家注入）+ 365ym 广告注释"
+                         },
+                         {
+                             "File":  "wap/block.js",
+                             "Bytes":  2758,
+                             "Reason":  "F12 防调试脚本（卖家注入）+ 365ym 广告注释"
+                         },
+                         {
+                             "File":  "Vexus.apk",
+                             "Bytes":  2776755,
+                             "Reason":  "来路不明的安装包/描述文件，默认不发布（安全风险）"
+                         },
+                         {
+                             "File":  "Vexus.mobileconfig",
+                             "Bytes":  163708,
+                             "Reason":  "来路不明的安装包/描述文件，默认不发布（安全风险）"
+                         }
+                     ],
+    "checks":  {
+                   "residualKelubit":  [
+
+                                       ],
+                   "residualInjection":  [
+
+                                         ],
+                   "residualBackdoor":  [
+
+                                        ],
+                   "wapApiDirPresent":  false,
+                   "kelubitZeroHit":  true,
+                   "wsNonDomainUrls":  [
+
+                                       ],
+                   "wsAssertionPassed":  true
+               }
+}
